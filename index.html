@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Cantoche | Restaurant Traditionnel & Convivial à Saint-Andiol</title>
+    
+    <meta name="description" content="Découvrez La Cantoche à Saint-Andiol. Une cuisine maison généreuse, des produits frais et une ambiance chaleureuse pour vos repas en famille ou entre amis.">
+    <meta property="og:title" content="La Cantoche | Restaurant Traditionnel à Saint-Andiol">
+    <meta property="og:description" content="Une cuisine généreuse, une ambiance chaleureuse et des moments à partager. Réservez votre table dès maintenant.">
+    <meta property="og:type" content="restaurant">
+    <meta property="og:url" content="https://www.lacantoche-saintandiol.fr">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "La Cantoche",
+      "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "ZAC Les Vergers, RD 7N",
+        "addressLocality": "Saint-Andiol",
+        "postalCode": "13670",
+        "addressCountry": "FR"
+      },
+      "telephone": "+33672762377",
+      "priceRange": "$$",
+      "servesCuisine": "Traditionnelle Française",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "19:00",
+          "closes": "23:00"
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        /* --- VARIABLES & DESIGN SYSTEM --- */
+        :root {
+            --olive: #4A5D4E;
+            --olive-dark: #37463A;
+            --terracotta: #C87A53;
+            --terracotta-hover: #B36640;
+            --beige: #F4EFEA;
+            --blanc-casse: #FAF8F5;
+            --bois-clair: #EADCC9;
+            --noir-leger: #2C2C2C;
+            --texte-muted: #5A5A5A;
+            --font-titre: 'Playfair Display', serif;
+            --font-corps: 'Poppins', sans-serif;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+            --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* --- RESET & ACCESSIBILITÉ --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-corps);
+            background-color: var(--blanc-casse);
+            color: var(--noir-leger);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        input, textarea, button { font-family: var(--font-corps); }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        img { max-width: 100%; display: block; object-fit: cover; }
+        
+        /* Focus visible pour l'accessibilité au clavier */
+        :focus-visible { outline: 3px solid var(--terracotta); outline-offset: 2px; }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- COMPOSANTS GENERIQUES --- */
+        .section-padding { padding: 100px 8%; }
+        @media (max-width: 768px) { .section-padding { padding: 60px 5%; } }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+        .btn-primary { background-color: var(--terracotta); color: white; }
+        .btn-primary:hover { background-color: var(--terracotta-hover); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(200,122,83,0.3); }
+        .btn-secondary { background-color: transparent; color: white; border: 2px solid white; }
+        .btn-secondary:hover { background-color: white; color: var(--noir-leger); transform: translateY(-2px); }
+        .btn-olive { background-color: var(--olive); color: white; }
+        .btn-olive:hover { background-color: var(--olive-dark); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(74,93,78,0.3); }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-title span {
+            font-family: var(--font-corps);
+            color: var(--terracotta);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .section-title h2 {
+            font-family: var(--font-titre);
+            font-size: 2.8rem;
+            color: var(--olive);
+            font-weight: 700;
+        }
+        @media (max-width: 768px) { .section-title h2 { font-size: 2.2rem; } }
+
+        /* --- HEADER & NAV --- */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%; z-index: 1000;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        header.scrolled {
+            background-color: rgba(250, 248, 245, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 8%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        header.scrolled .logo, header.scrolled .nav-links a { color: var(--noir-leger); }
+        header.scrolled .nav-links a::after { background-color: var(--olive); }
+        header.scrolled .burger div { background-color: var(--noir-leger); }
+
+        .logo {
+            font-family: var(--font-titre);
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: 1px;
+        }
+        .nav-links { display: flex; list-style: none; gap: 35px; align-items: center; }
+        .nav-links a {
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 400;
+            position: relative;
+            padding: 5px 0;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+            background-color: var(--terracotta); transition: var(--transition);
+        }
+        .nav-links a:hover::after { width: 100%; }
+        
+        .burger { display: none; cursor: pointer; }
+        .burger div { width: 25px; height: 2px; background-color: white; margin: 5px; transition: var(--transition); }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 70%; height: 100vh;
+                background-color: var(--blanc-casse); flex-direction: column;
+                justify-content: center; gap: 40px; transition: var(--transition);
+                box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+            }
+            .nav-links a { color: var(--noir-leger) !important; font-size: 1.2rem; }
+            .burger { display: block; z-index: 1001; }
+            .nav-active { right: 0; }
+            .toggle .line1 { transform: rotate(-45deg) translate(-5px, 5px); }
+            .toggle .line2 { opacity: 0; }
+            .toggle .line3 { transform: rotate(45deg) translate(-5px, -5px); }
+            header:not(.scrolled) .burger div { background-color: white; }
+            header.scrolled .burger div { background-color: var(--noir-leger); }
+            .nav-active-burger div { background-color: var(--noir-leger) !important; }
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), 
+                        url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            transform: scale(1.05);
+            transition: transform 0.1s linear;
+            z-index: -1;
+        }
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+            animation: fadeIn 1.2s ease-out;
+        }
+        .hero-content h1 {
+            font-family: var(--font-titre);
+            font-size: 5.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.3);
+        }
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            text-shadow: 1px 2px 5px rgba(0,0,0,0.3);
+        }
+        .hero-btns { display: flex; gap: 20px; justify-content: center; }
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3.5rem; }
+            .hero-content p { font-size: 1.1rem; }
+            .hero-btns { flex-direction: column; gap: 15px; }
+        }
+
+        /* --- PRESENTATION --- */
+        #presentation { background-color: var(--beige); }
+        .pres-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .pres-text h3 {
+            font-family: var(--font-titre);
+            font-size: 2.2rem;
+            color: var(--olive);
+            margin-bottom: 25px;
+        }
+        .pres-text p {
+            color: var(--texte-muted);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+        .pres-img-container {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .pres-img-container img {
+            width: 100%; height: 450px;
+            transition: var(--transition);
+        }
+        .pres-img-container:hover img { transform: scale(1.03); }
+        @media (max-width: 992px) {
+            .pres-grid { grid-template-columns: 1fr; gap: 40px; }
+            .pres-img-container img { height: 350px; }
+        }
+
+        /* --- POURQUOI VENIR (VALEURS) --- */
+        .valeurs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .valeur-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+        .valeur-card:hover {
+            transform: translateY(-8px);
+            border-bottom-color: var(--terracotta);
+        }
+        .valeur-icon {
+            width: 70px; height: 70px;
+            background-color: var(--beige);
+            color: var(--terracotta);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; margin: 0 auto 25px;
+            transition: var(--transition);
+        }
+        .valeur-card:hover .valeur-icon {
+            background-color: var(--terracotta);
+            color: white;
+        }
+        .valeur-card h3 {
+            font-family: var(--font-titre);
+            font-size: 1.4rem; color: var(--olive); margin-bottom: 15px;
+        }
+        .valeur-card p { color: var(--texte-muted); font-size: 0.95rem; }
+
+        /* --- SPECIALITES --- */
+        #specialites { background-color: var(--beige); }
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        .spec-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        .spec-card:hover { transform: translateY(-5px); }
+        .spec-img-box { position: relative; overflow: hidden; height: 240px; }
+        .spec-img-box img { width: 100%; height: 100%; transition: var(--transition); }
+        .spec-card:hover .spec-img-box img { transform: scale(1.06); }
+        
+        .badge-chef {
+            position: absolute; top: 15px; right: 15px;
+            background-color: var(--terracotta); color: white;
+            padding: 6px 14px; border-radius: 20px; font-size: 0.75rem;
+            font-weight: 600; letter-spacing: 0.5px;
+        }
+        .spec-info { padding: 25px; }
+        .spec-info h3 {
+            font-family: var(--font-titre); font-size: 1.35rem;
+            color: var(--olive); margin-bottom: 10px;
+        }
+        .spec-info p { color: var(--texte-muted); font-size: 0.95rem; }
+
+        /* --- GALERIE --- */
+        .galerie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .galerie-item {
+            position: relative; height: 220px; overflow: hidden;
+            border-radius: 10px; cursor: pointer; box-shadow: var(--shadow);
+        }
+        .galerie-item img { width: 100%; height: 100%; transition: var(--transition); }
+        .galerie-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(74, 93, 78, 0.7); display: flex; align-items: center;
+            justify-content: center; opacity: 0; transition: var(--transition);
+            color: white; font-size: 1.5rem;
+        }
+        .galerie-item:hover img { transform: scale(1.08); }
+        .galerie-item:hover .galerie-overlay { opacity: 1; }
+
+        /* --- LIGHTBOX GALERIE --- */
+        .lightbox {
+            position: fixed; top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.9); z-index: 2000; display: none;
+            align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s ease;
+        }
+        .lightbox.active { display: flex; opacity: 1; }
+        .lightbox-content { max-width: 85%; max-height: 85%; border-radius: 5px; }
+        .lightbox-close {
+            position: absolute; top: 30px; right: 40px; color: white;
+            font-size: 2.5rem; cursor: pointer; transition: var(--transition);
+        }
+        .lightbox-close:hover { color: var(--terracotta); }
+
+        /* --- AVIS CLIENTS --- */
+        #avis {
+            background: linear-gradient(rgba(74, 93, 78, 0.92), rgba(74, 93, 78, 0.92)),
+                        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            color: white; text-align: center;
+        }
+        #avis .section-title h2 { color: white; }
+        #avis .section-title span { color: var(--terracotta); }
+        
+        .global-rating { margin-bottom: 40px; }
+        .global-rating .score { font-size: 3rem; font-weight: 700; font-family: var(--font-titre); }
+        .global-rating .stars { color: #FFD700; font-size: 1.2rem; margin-bottom: 5px; }
+        .global-rating .count { font-size: 0.9rem; opacity: 0.8; }
+
+        .carousel-container { max-width: 750px; margin: 0 auto; position: relative; overflow: hidden; min-height: 180px; }
+        .carousel-slide {
+            display: none; animation: fadeIn 0.6s ease;
+            padding: 0 20px;
+        }
+        .carousel-slide.active { display: block; }
+        .review-stars { color: #FFD700; margin-bottom: 15px; font-size: 1.1rem; }
+        .review-text { font-size: 1.25rem; font-style: italic; margin-bottom: 20px; font-weight: 300; }
+        .carousel-dots { display: flex; justify-content: center; gap: 10px; margin-top: 30px; }
+        .dot { width: 10px; height: 10px; background: rgba(255,255,255,0.3); border-radius: 50%; cursor: pointer; transition: var(--transition); }
+        .dot.active { background: var(--terracotta); width: 25px; border-radius: 20px; }
+
+        /* --- INFOS PRATIQUES & CONTACT --- */
+        .contact-wrapper {
+            display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px;
+        }
+        .info-card-wrap {
+            background: var(--beige); padding: 40px; border-radius: 15px; box-shadow: var(--shadow);
+        }
+        .info-item { display: flex; gap: 20px; margin-bottom: 30px; align-items: flex-start; }
+        .info-item:last-child { margin-bottom: 0; }
+        .info-icon { font-size: 1.4rem; color: var(--terracotta); margin-top: 3px; }
+        .info-detail h4 { font-family: var(--font-titre); font-size: 1.2rem; color: var(--olive); margin-bottom: 5px; }
+        .info-detail p { color: var(--texte-muted); font-size: 0.95rem; white-space: pre-line; }
+        
+        .badge-statut {
+            display: inline-block; padding: 4px 12px; border-radius: 15px;
+            font-size: 0.75rem; font-weight: 600; background: var(--olive); color: white; margin-top: 8px;
+        }
+
+        /* Formulaire */
+        .form-container h3 { font-family: var(--font-titre); font-size: 2rem; color: var(--olive); margin-bottom: 25px; }
+        .form-group { margin-bottom: 20px; position: relative; }
+        .form-control {
+            width: 100%; padding: 15px 20px; border-radius: 8px; border: 1px solid #E0E0E0;
+            background: white; font-size: 0.95rem; transition: var(--transition); outline: none;
+        }
+        .form-control:focus { border-color: var(--olive); box-shadow: 0 0 0 3px rgba(74,93,78,0.1); }
+        textarea.form-control { resize: none; height: 140px; }
+        @media (max-width: 992px) { .contact-wrapper { grid-template-columns: 1fr; gap: 40px; } }
+
+        /* --- FOOTER --- */
+        footer { background-color: #1E2520; color: #D5DDD7; padding: 60px 8% 20px; font-size: 0.9rem; }
+        .footer-grid {
+            display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 40px; margin-bottom: 20px;
+        }
+        .footer-logo { font-family: var(--font-titre); font-size: 2rem; color: white; font-weight: 800; margin-bottom: 15px; }
+        .footer-col h4 { font-family: var(--font-titre); font-size: 1.2rem; color: white; margin-bottom: 20px; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a:hover { color: var(--terracotta); padding-left: 5px; }
+        .social-icons { display: flex; gap: 15px; margin-top: 15px; }
+        .social-icons a {
+            width: 38px; height: 38px; background: rgba(255,255,255,0.05); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+        }
+        .social-icons a:hover { background: var(--terracotta); color: white; transform: translateY(-3px); }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; opacity: 0.6; font-size: 0.85rem; }
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+            .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <a href="#hero" class="logo" aria-label="La Cantoche Accueil">La Cantoche.</a>
+        <nav role="navigation">
+            <ul class="nav-links">
+                <li><a href="#presentation">Notre Esprit</a></li>
+                <li><a href="#pourquoi">Nos Valeurs</a></li>
+                <li><a href="#specialites">Spécialités</a></li>
+                <li><a href="#galerie">Galerie</a></li>
+                <li><a href="#avis">Avis</a></li>
+                <li><a href="#pratique">Infos Pratiques</a></li>
+                <li><a href="#contact" class="btn btn-primary" style="padding: 10px 24px; color: white !important;">Réserver</a></li>
+            </ul>
+        </nav>
+        <div class="burger" id="burgerMenu" aria-label="Ouvrir le menu de navigation" aria-expanded="false" role="button" tabindex="0">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-content">
+            <h1>La Cantoche</h1>
+            <p>Une cuisine généreuse, une ambiance chaleureuse et des moments uniques à partager en Provence.</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn btn-primary">Réserver une table</a>
+                <a href="#pratique" class="btn btn-secondary"><i class="fas fa-map-marker-alt" style="margin-right: 8px;"></i>Nous trouver</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="presentation" class="section-padding reveal">
+        <div class="pres-grid">
+            <div class="pres-text">
+                <div class="section-title" style="text-align: left; margin-bottom: 30px;">
+                    <span>Découvrez notre univers</span>
+                    <h2>Bienvenue à La Cantoche</h2>
+                </div>
+                <h3>Le goût des choses simples & vraies</h3>
+                <p>Niché au cœur de Saint-Andiol, notre restaurant revisite les grands classiques de la cuisine traditionnelle avec une générosité sans pareille. Ici, nous cultivons l'esprit de famille et le bonheur des tablées animées entre amis.</p>
+                <p>Chaque assiette est une célébration des produits de qualité. Une cuisine entièrement fait maison, sincère et authentique, pensée pour le plaisir pur du partage.</p>
+                <a href="#specialites" class="btn btn-olive" style="margin-top: 15px;">Découvrir la carte</a>
+            </div>
+            <div class="pres-img-container">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Ambiance conviviale à La Cantoche">
+            </div>
+        </div>
+    </section>
+
+    <section id="pourquoi" class="section-padding reveal">
+        <div class="section-title">
+            <span>Pourquoi nous choisir</span>
+            <h2>Une expérience unique</h2>
+        </div>
+        <div class="valeurs-grid">
+            <div class="valeur-card">
+                <div class="valeur-icon"><i class="fas fa-utensils"></i></div>
+                <h3>Cuisine généreuse</h3>
+                <p>Des assiettes gourmandes, copieuses et pleines de saveurs qui font honneur au terroir.</p>
+            </div>
+            <div class="valeur-card">
+                <div class="valeur-icon"><i class="fas fa-leaf"></i></div>
+                <h3>Produits frais</h3>
+                <p>Une sélection rigoureuse d'ingrédients locaux et de saison pour un goût irréprochable.</p>
+            </div>
+            <div class="valeur-card">
+                <div class="valeur-icon"><i class="fas fa-cloud-sun"></i></div>
+                <h3>Grande terrasse</h3>
+                <p>Profitez des douces soirées provençales sur notre grande terrasse ombragée et chaleureuse.</p>
+            </div>
+            <div class="valeur-card">
+                <div class="valeur-icon"><i class="fas fa-users"></i></div>
+                <h3>Ambiance conviviale</h3>
+                <p>Un accueil comme à la maison, souriant et décontracté, idéal pour vos proches.</p>
+            </div>
+            <div class="valeur-card">
+                <div class="valeur-icon"><i class="fas fa-shopping-bag"></i></div>
+                <h3>À emporter</h3>
+                <p>Retrouvez vos plats favoris directement chez vous grâce à notre formule de vente à emporter.</p>
+            </div>
+            <div class="valeur-card">
+                <div class="valeur-icon"><i class="fas fa-star"></i></div>
+                <h3>Excellent rapport Q/P</h3>
+                <p>Une cuisine de haut vol restant accessible, avec un prix moyen de 20€ à 30€ par personne.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="specialites" class="section-padding reveal">
+        <div class="section-title">
+            <span>Le choix du chef</span>
+            <h2>Nos Spécialités</h2>
+        </div>
+        <div class="spec-grid">
+            <div class="spec-card">
+                <div class="spec-img-box">
+                    <span class="badge-chef">Incontournable</span>
+                    <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80" alt="Risotto aux gambas">
+                </div>
+                <div class="spec-info">
+                    <h3>Risotto aux gambas</h3>
+                    <p>Un risotto crémeux lié au parmesan vieux, sublimé par de belles gambas snackées à la plancha et son jus réduit.</p>
+                </div>
+            </div>
+            <div class="spec-card">
+                <div class="spec-img-box">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Burger Maison">
+                </div>
+                <div class="spec-info">
+                    <h3>Burger Maison</h3>
+                    <p>Pain artisanal brioché, viande bovine charolaise fraîche, cheddar affiné, oignons confits et sauce secrète Cantoche.</p>
+                </div>
+            </div>
+            <div class="spec-card">
+                <div class="spec-img-box">
+                    <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80" alt="Frites maison de La Cantoche">
+                </div>
+                <div class="spec-info">
+                    <h3>Frites Maison</h3>
+                    <p>Découpées chaque matin, cuites en deux bains traditionnels pour un croustillant parfait et un cœur ultra fondant.</p>
+                </div>
+            </div>
+            <div class="spec-card">
+                <div class="spec-img-box">
+                    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80" alt="Panna Cotta aux fruits rouges">
+                </div>
+                <div class="spec-info">
+                    <h3>Panna Cotta</h3>
+                    <p>Une texture onctueuse infusée à la gousse de vanille Bourbon, surmontée d'un coulis acidulé de fruits rouges du pays.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galerie" class="section-padding reveal">
+        <div class="section-title">
+            <span>En images</span>
+            <h2>La Cantoche en Instantanés</h2>
+        </div>
+        <div class="galerie-grid">
+            <div class="galerie-item" tabindex="0" aria-label="Agrandir la photo de la terrasse">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500&q=80" alt="Salle de restaurant haut de gamme">
+                <div class="galerie-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="galerie-item" tabindex="0" aria-label="Agrandir la photo du plat de viande">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=80" alt="Plat gourmand de viande grillée">
+                <div class="galerie-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="galerie-item" tabindex="0" aria-label="Agrandir la photo des desserts">
+                <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=500&q=80" alt="Sélection de desserts de la maison">
+                <div class="galerie-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="galerie-item" tabindex="0" aria-label="Agrandir la photo des cocktails">
+                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=500&q=80" alt="Cocktails maison servis au bar">
+                <div class="galerie-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="galerie-item" tabindex="0" aria-label="Agrandir la photo de la cuisine">
+                <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=500&q=80" alt="Chef dressant une assiette avec précision">
+                <div class="galerie-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="galerie-item" tabindex="0" aria-label="Agrandir la photo de la tablée">
+                <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=500&q=80" alt="Repas convivial en famille et amis">
+                <div class="galerie-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="galerie-item" tabindex="0" aria-label="Agrandir la photo de l'entrée">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=500&q=80" alt="Détail d'une entrée gastronomique">
+                <div class="galerie-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="galerie-item" tabindex="0" aria-label="Agrandir la photo de l'ambiance">
+                <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=500&q=80" alt="Service soigné en salle">
+                <div class="galerie-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <div id="lightbox" class="lightbox" role="dialog" aria-hidden="true">
+        <span class="lightbox-close" id="lightboxClose" aria-label="Fermer l'image">&times;</span>
+        <img class="lightbox-content" id="lightboxImg" src="" alt="">
+    </div>
+
+    <section id="avis" class="section-padding reveal">
+        <div class="section-title">
+            <span>Témoignages</span>
+            <h2>Ce qu'en disent nos clients</h2>
+        </div>
+        
+        <div class="global-rating">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="score">4,9 / 5</div>
+            <div class="count">basé sur 37 avis certifiés Google</div>
+        </div>
+
+        <div class="carousel-container">
+            <div class="carousel-slide active">
+                <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="review-text">"Un endroit vraiment sympa, on y retourne entre amis et en famille. Risotto aux gambas excellent, service irréprochable."</p>
+                <strong>— Jean-Pierre M.</strong>
+            </div>
+            <div class="carousel-slide">
+                <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="review-text">"Burger, frites et panna cotta délicieux et très copieux. L'équipe est adorable !"</p>
+                <strong>— Sophie L.</strong>
+            </div>
+            <div class="carousel-slide">
+                <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="review-text">"Super ambiance, cuisine de qualité, excellent rapport qualité/prix. Je recommande à 100%."</p>
+                <strong>— Alexandre T.</strong>
+            </div>
+        </div>
+        <div class="carousel-dots" id="carouselDots"></div>
+    </section>
+
+    <section id="pratique" class="section-padding reveal">
+        <div class="section-title">
+            <span>Venir & Réserver</span>
+            <h2>Informations Pratiques</h2>
+        </div>
+        <div class="contact-wrapper">
+            <div class="info-card-wrap">
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="info-detail">
+                        <h4>Adresse</h4>
+                        <p>ZAC Les Vergers, RD 7N<br>13670 Saint-Andiol, France</p>
+                        <a href="https://maps.google.com/?q=ZAC+Les+Vergers+RD+7N+13670+Saint-Andiol" target="_blank" rel="noopener" class="btn btn-olive" style="padding: 8px 18px; font-size: 0.8rem; margin-top: 10px;">
+                            <i class="fas fa-directions" style="margin-right: 6px;"></i> Ouvrir Google Maps
+                        </a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-clock"></i></div>
+                    <div class="info-detail">
+                        <h4>Horaires</h4>
+                        <p><strong>Ouvert tous les soirs à partir de 19h00</strong></p>
+                        <span class="badge-statut">Service du soir uniquement</span>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                    <div class="info-detail">
+                        <h4>Téléphone</h4>
+                        <p><a href="tel:0672762377">06 72 76 23 77</a></p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-wallet"></i></div>
+                    <div class="info-detail">
+                        <h4>Budget moyen</h4>
+                        <p>20 € à 30 € par personne</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-concierge-bell"></i></div>
+                    <div class="info-detail">
+                        <h4>Services</h4>
+                        <p><i class="fas fa-check" style="color: green; margin-right: 5px;"></i> Repas sur place</p>
+                        <p><i class="fas fa-check" style="color: green; margin-right: 5px;"></i> Vente à emporter</p>
+                        <p><i class="fas fa-times" style="color: red; margin-right: 5px;"></i> Pas de livraison</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-container" id="contact">
+                <h3>Une demande ? Réservez votre table</h3>
+                <form id="restaurantForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label for="name" style="display:none;">Nom</label>
+                        <input type="text" id="name" class="form-control" placeholder="Votre nom complet" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" style="display:none;">Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="Votre adresse email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" style="display:none;">Téléphone</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="Votre numéro de téléphone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" style="display:none;">Message</label>
+                        <textarea id="message" class="form-control" placeholder="Date, heure, nombre de couverts ou toute autre question..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Envoyer ma demande</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">La Cantoche.</div>
+                <p style="margin-bottom: 20px; opacity: 0.8;">Une table authentique en Provence, mêlant amour du produit bien fait et convivialité d'antan.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Suivez-nous sur Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Suivez-nous sur Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Suivez-nous sur Tripadvisor"><i class="fab fa-tripadvisor"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Liens Rapides</h4>
+                <ul class="footer-links">
+                    <li><a href="#presentation">Notre Esprit</a></li>
+                    <li><a href="#pourquoi">Nos Valeurs</a></li>
+                    <li><a href="#specialites">Nos Spécialités</a></li>
+                    <li><a href="#galerie">Galerie</a></li>
+                    <li><a href="#pratique">Infos Pratiques</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Direct</h4>
+                <p style="margin-bottom: 10px;"><i class="fas fa-map-marker-alt" style="color: var(--terracotta); margin-right: 8px;"></i> ZAC Les Vergers, RD 7N<br>13670 Saint-Andiol</p>
+                <p style="margin-bottom: 10px;"><i class="fas fa-phone-alt" style="color: var(--terracotta); margin-right: 8px;"></i> 06 72 76 23 77</p>
+                <p><i class="fas fa-envelope" style="color: var(--terracotta); margin-right: 8px;"></i> contact@lacantoche.fr</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 La Cantoche. Tous droits réservés.</p>
+            <p>Site réalisé avec passion <i class="fas fa-heart" style="color: var(--terracotta);"></i></p>
+        </div>
+    </footer>
+
+    <script>
+        /* --- NAVIGATION MOBILE (BURGER) --- */
+        const burger = document.getElementById('burgerMenu');
+        const nav = document.querySelector('.nav-links');
+        const navLinks = document.querySelectorAll('.nav-links li');
+
+        burger.addEventListener('click', () => {
+            nav.classList.toggle('nav-active');
+            burger.classList.toggle('toggle');
+            burger.classList.toggle('nav-active-burger');
+            
+            // Accessibilité Aria
+            const isOpened = nav.classList.contains('nav-active');
+            burger.setAttribute('aria-expanded', isOpened);
+        });
+
+        // Fermer le menu au clic sur un lien mobile
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if(nav.classList.contains('nav-active')) {
+                    nav.classList.remove('nav-active');
+                    burger.classList.remove('toggle');
+                    burger.classList.remove('nav-active-burger');
+                    burger.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+
+        /* --- EFFET EFFET HEADER SCROLL & PARALLAXE HERO --- */
+        const header = document.getElementById('header');
+        const heroBg = document.getElementById('heroBg');
+
+        window.addEventListener('scroll', () => {
+            // Header scroll effect
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            // Parallaxe très fluide sur l'image du Hero
+            let scrollOffset = window.pageYOffset;
+            heroBg.style.transform = `translateY(${scrollOffset * 0.4}px) scale(1.05)`;
+        });
+
+        /* --- REVEAL ANIMATION AU SCROLL --- */
+        const reveals = document.querySelectorAll('.reveal');
+        
+        function revealOnScroll() {
+            for (let i = 0; i < reveals.length; i++) {
+                let windowHeight = window.innerHeight;
+                let elementTop = reveals[i].getBoundingClientRect().top;
+                let elementVisible = 100; // Déclenchement anticipé
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        window.addEventListener('scroll', revealOnScroll);
+        // Exécuter une fois au chargement initial
+        window.addEventListener('load', revealOnScroll);
+
+
+        /* --- CARROUSEL AUTOMATIQUE (AVIS) --- */
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dotsContainer = document.getElementById('carouselDots');
+        let currentSlide = 0;
+        let slideInterval = setInterval(nextSlide, 5000); // 5 secondes
+
+        // Génération des indicateurs (dots)
+        slides.forEach((slide, idx) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if(idx === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(idx));
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.dot');
+
+        function updateDots() {
+            dots.forEach((dot, idx) => {
+                if(idx === currentSlide) dot.classList.add('active');
+                else dot.classList.remove('active');
+            });
+        }
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+            updateDots();
+        }
+
+        function goToSlide(idx) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = idx;
+            slides[currentSlide].classList.add('active');
+            updateDots();
+            // Reset le timer auto après clic manuel
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+
+        /* --- LIGHTBOX (GALERIE) --- */
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const galerieItems = document.querySelectorAll('.galerie-item');
+
+        galerieItems.forEach(item => {
+            const action = () => {
+                const imgUrl = item.querySelector('img').src;
+                lightboxImg.src = imgUrl.replace('&w=500', '&w=1200'); // Version haute définition
+                lightboxImg.alt = item.querySelector('img').alt;
+                lightbox.classList.add('active');
+                lightbox.setAttribute('aria-hidden', 'false');
+            };
+            item.addEventListener('click', action);
+            item.addEventListener('keydown', (e) => { if(e.key === 'Enter') action(); });
+        });
+
+        const closeBox = () => {
+            lightbox.classList.remove('active');
+            lightbox.setAttribute('aria-hidden', 'true');
+        };
+
+        lightboxClose.addEventListener('click', closeBox);
+        lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeBox(); });
+        window.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeBox(); });
+
+
+        /* --- SOUMISSION FORMULAIRE ESTHÉTIQUE --- */
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            alert(`Merci pour votre demande, ${name} ! \nVotre table à La Cantoche est virtuellement pré-réservée. (Ceci est une démo esthétique).`);
+            document.getElementById('restaurantForm').reset();
+        }
+    </script>
+</body>
+</html>
